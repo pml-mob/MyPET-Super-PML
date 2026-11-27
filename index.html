@@ -1016,9 +1016,9 @@ let pdfjsLib=null;
 async function loadPdfJs(){ // locally bundled PDF.js (LIBRARY folder); never loaded from a CDN
   if(pdfjsLib)return pdfjsLib;
   let lib;
-  const base="LIBRARY/";
-  try{lib=await import(/* @vite-ignore */ new URL(base+"pdf.min.mjs",location.href).href)}catch(e){throw new Error("PDFJS_MISSING")}
-  lib.GlobalWorkerOptions.workerSrc=new URL(base+"pdf.worker.min.mjs",location.href).href;
+  const base=location.protocol==="file:"?new URL("LIBRARY/",location.href).href:new URL("/LIBRARY/",location.origin).href;
+  try{lib=await import(/* @vite-ignore */ base+"pdf.min.mjs")}catch(e){throw new Error("PDFJS_MISSING")}
+  lib.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.mjs";
   return pdfjsLib=lib;
 }
 async function extractPdfLines(file){

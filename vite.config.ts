@@ -27,6 +27,23 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'ensure-pdfjs-library',
+        buildStart(): void {
+          const srcDir = path.resolve(import.meta.dirname, 'node_modules/pdfjs-dist/build');
+          const pubLibDir = path.resolve(import.meta.dirname, 'public/LIBRARY');
+          if (fs.existsSync(srcDir)) {
+            fs.mkdirSync(pubLibDir, {recursive: true});
+            for (const file of ['pdf.min.mjs', 'pdf.worker.min.mjs']) {
+              const src = path.join(srcDir, file);
+              const dst = path.join(pubLibDir, file);
+              if (fs.existsSync(src) && !fs.existsSync(dst)) {
+                fs.copyFileSync(src, dst);
+              }
+            }
+          }
+        },
+      },
     ],
     resolve: {
       alias: {
