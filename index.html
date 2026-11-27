@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MyPET (Super) v1.4 – My Personal Expense Tracker</title>
+<title>MyPET (Super) v1.50 – My Personal Expense Tracker</title>
 <meta name="description" content="My Personal Expense Tracker">
-<meta property="og:title" content="MyPET (Super) v1.4 – My Personal Expense Tracker">
+<meta property="og:title" content="MyPET (Super) v1.50 – My Personal Expense Tracker">
 <meta property="og:description" content="My Personal Expense Tracker">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MyPET">
+<meta name="apple-mobile-web-app-title" content="MyPET (Super)">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <style>
@@ -24,7 +24,7 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;bac
 .app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
 main{min-width:0}td,th{overflow-wrap:anywhere}td.r,th.r,td.d{white-space:nowrap}
 nav{background:var(--card);border-right:1px solid var(--border);padding:16px 10px;position:sticky;top:0;height:100vh}
-.brand{font-weight:700;font-size:20px;padding:4px 10px 16px;color:var(--accent)}
+.brand{font-weight:700;font-size:16.5px;padding:4px 10px 16px;color:var(--accent);line-height:1.25}
 nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:12px 10px;border-radius:8px;font-size:15px;cursor:pointer;min-height:44px}
 nav button.on{background:var(--sel);color:var(--accent);font-weight:600}
 main{padding:20px;max-width:1100px;width:100%}
@@ -184,6 +184,61 @@ button.btn-exp{background:var(--exp);border-color:var(--exp);color:#fff;font-wei
  .ibtn.pwa-btn span{display:none}
 }
 @media print{.pwa-banner,.net-pill{display:none!important}}
+.sec-wrap{display:flex;flex-direction:column;gap:16px}
+.sec-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.sec-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sec-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.sec-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sec-card-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin:0}
+.sec-card-title svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sec-card-sub{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.4}
+.sec-collapse{width:30px;height:30px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;flex:none;font-family:inherit}
+.sec-collapse:hover{background:var(--sel);color:var(--text)}
+.sec-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.sec-desc{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:42px}
+.pw-eye{position:absolute;right:6px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.pw-eye:hover{color:var(--text);background:var(--sel)}
+.pw-eye svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button.btn-sec-green{background:#10b981;border-color:#10b981;color:#fff;font-weight:600}
+button.btn-sec-green:hover{background:#059669;border-color:#059669}
+button.btn-sec-amber{background:#d97706;border-color:#d97706;color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+button.btn-sec-amber:hover{background:#b45309;border-color:#b45309}
+button.btn-sec-red{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:600}
+button.btn-sec-red:hover{background:#b91c1c;border-color:#b91c1c}
+.sec-danger-card{background:color-mix(in srgb,#dc2626 6%,var(--card));border:1px solid color-mix(in srgb,#dc2626 42%,var(--border));border-radius:12px;padding:18px 20px}
+.sec-danger-card .sec-card-title{color:#ef4444}
+.sec-danger-card .sec-collapse{border-color:color-mix(in srgb,#dc2626 42%,var(--border));color:#ef4444;background:color-mix(in srgb,#dc2626 10%,var(--card))}
+.sec-danger-card .sec-body{border-top-color:color-mix(in srgb,#dc2626 28%,var(--border))}
+.sec-warn-box{border:1px solid color-mix(in srgb,#f59e0b 45%,var(--border));background:color-mix(in srgb,#f59e0b 8%,var(--card));border-radius:10px;padding:16px;margin-bottom:14px}
+.sec-warn-box h3{margin:0 0 6px;font-size:15px;color:#f59e0b;font-weight:700}
+.sec-wipe-box{border:1px solid color-mix(in srgb,#ef4444 45%,var(--border));background:color-mix(in srgb,#ef4444 7%,var(--card));border-radius:10px;padding:14px 16px}
+.sec-wipe-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec-wipe-head h3{margin:0;font-size:15px;color:#ef4444;font-weight:700}
+.sec-chk{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;color:var(--text);font-size:13.5px;line-height:1.4;cursor:pointer}
+.sec-chk input{width:18px;height:18px;min-height:0;padding:0;margin-top:2px;flex:none;accent-color:#10b981}
+.help-dlg{max-width:680px}
+.set-dlg{max-width:560px}
+.help-list{max-height:62vh;overflow:auto;padding-right:4px}
+.help-list h3{font-size:15px;margin:14px 0 4px}
+.help-list h3:first-child{margin-top:0}
+.help-list p{margin:0 0 8px;font-size:13.5px;line-height:1.5}
+.appinfo-card{margin-top:16px;border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.appinfo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.appinfo-head h2{margin:0;font-size:16px}
+.btn-upd{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;min-height:34px;font-family:inherit}
+.btn-upd:hover{background:var(--sel)}
+.btn-upd:disabled{opacity:.6;cursor:not-allowed}
+.btn-upd svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn-upd.spin svg{animation:mypetSpin .9s linear infinite}
+@keyframes mypetSpin{to{transform:rotate(360deg)}}
+.appinfo-ver{font-size:15.5px;font-weight:700;color:var(--accent)}
+.appinfo-by{font-size:12.5px;font-weight:600;color:var(--muted);margin:2px 0 10px;padding-left:44px}
+.appinfo-meta{font-size:13px;color:var(--muted);line-height:1.55}
+@media(max-width:860px){
+ .sec-grid2,.sec-grid3{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -194,7 +249,7 @@ button.btn-exp{background:var(--exp);border-color:var(--exp);color:#fff;font-wei
    <div class="tools noprint"><div class="clock" id="clock"></div>
     <button class="ibtn pwa-btn" id="tbInstall" style="display:none" title="Install App" aria-label="Install App"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg><span>Install</span></button>
     <button class="ibtn" id="tbPrint" title="Print" aria-label="Print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
-    <button class="ibtn" id="tbBackup" title="Backup" aria-label="Backup"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></button>
+    <button class="ibtn" id="tbCsv" title="Export CSV" aria-label="Export CSV"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M12 11v8"/></svg></button>
     <button class="ibtn" id="tbSettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="ibtn" id="tbTheme" title="Theme" aria-label="Theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
     <button class="ibtn lk" id="tbLock" title="Lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
@@ -203,8 +258,8 @@ button.btn-exp{background:var(--exp);border-color:var(--exp);color:#fff;font-wei
  </main>
 </div>
 <div id="pwaBanner" class="pwa-banner noprint" style="display:none">
- <img src="/pwa-192x192.png" alt="MyPET">
- <div class="pt"><b>Install MyPET</b><span>Install app for quick &amp; offline access</span></div>
+ <img src="/pwa-192x192.png" alt="MyPET (Super)">
+ <div class="pt"><b>Install MyPET (Super)</b><span>Install app for quick &amp; offline access</span></div>
  <button type="button" class="btn pri sm" id="pwaBannerGo">Install</button>
  <button type="button" class="rec-x" id="pwaBannerClose" aria-label="Close">✕</button>
 </div>
@@ -215,15 +270,16 @@ button.btn-exp{background:var(--exp);border-color:var(--exp);color:#fff;font-wei
 <script>
 "use strict";
 /* ================= SECTION 1: CONFIG & TRANSLATIONS ================= */
-const APP_VER="MyPET(Super)v1.4",APP_SHORT="v1.4",APP_DISPLAY="MyPET (Super) v1.4";
+const APP_NAME="MyPET (Super)",APP_AUTHOR="by AiStudio",APP_SHORT="v1.50",APP_VER="MyPET(Super)v1.50",APP_DISPLAY=APP_NAME+" "+APP_SHORT;
 const DEFAULT_CATS={income:["Salary","Business Income","Other Income"],
  expense:["Food","Housing","Transport","Shopping","Healthcare","Insurance","Education","Entertainment","Telephone","Internet","Other Expenses"]};
 const METHODS=["Cash","Card","Bank Transfer","Direct Debit","Other"];
 const THEMES=[["light","Light","#f4f6f8"],["dark","Dark","#12181f"],["green","Green","#eef5ef"],["blue","Blue","#eaf1fa"],["gray","Gray","#e9ebee"]];
-const NAV=[["home","⌂"],["add","＋"],["transactions","≡"],["reports","▤"],["import","⇪"],["backup","⛁"],["help","?"]];
+const NAV=[["home","⌂"],["add","＋"],["transactions","≡"],["reports","▤"],["import","⇪"],["backup","⛁"],["security",`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`]];
 const MONTHS={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
 const EN={
- home:"HOME",add:"ADD",transactions:"TRANSACTIONS",reports:"REPORTS",import:"IMPORT PDF",backup:"BACKUP",help:"HELP",
+ home:"HOME",add:"ADD",transactions:"TRANSACTIONS",reports:"REPORTS",import:"IMPORT PDF",backup:"BACKUP",security:"SECURITY",help:"Help & Guide",
+ securityTitle:"Security",secSub:"Quick PIN unlock, Master Password wrapping (PBKDF2-HMAC-SHA-256), auto-lock protection, and schema versioning.",
  settings:"Settings",opening:"Opening Balance",income:"Income",expense:"Expense",totalIncome:"Total Income",totalExpenses:"Total Expenses",
  finalBalance:"Final Balance",netBalance:"Net Balance",recent:"Recent Transactions",monthly:"Monthly Summary",byCat:"Expense by Category",
  period:"Period (month)",addIncome:"ADD INCOME",addExpense:"ADD EXPENSE",editTx:"EDIT TRANSACTION",
@@ -238,13 +294,14 @@ const EN={
  saveOpening:"Save Opening Balance",reset:"Reset Application Data",confirmReset:"All transactions and categories will be permanently deleted. Continue?",
  categories:"Manage Categories",newCat:"New category",add_:"Add",rename:"Rename",invalidAmt:"Enter a valid amount greater than 0 (max 2 decimals).",
  invalidDate:"Enter a valid date.",needDesc:"Description is required.",needCat:"Select a category.",
- info:"Application Information",currency:"Currency: Euro (€) only",dateFmt:"Date format: DD-MM-YYYY",storageNote:"Data is stored encrypted in this browser's IndexedDB. Clearing browser data will erase it, so create backups regularly.",
+ info:"Application Information",currency:"Currency: Euro (€)",dateFmt:"Date format: DD-MM-YYYY",storageNote:"Data is stored encrypted in this browser's IndexedDB. Clearing browser data will erase it, so create backups regularly.",
+ checkUpdate:"Check for Update",checkingUpdate:"Checking…",upToDate:"You are on the latest version.",updateFound:"Update ready!",reloadNow:"Reload to Update",updateOffline:"Connect to the internet to check for updates.",
  methodsL:"Payment Method",noteSet:"Settings saved.",catInUse:"Category is in use and cannot be deleted.",catExists:"This category already exists.",catName:"Category name",
  monthlyReport:"Monthly Report",yearlyReport:"Yearly Report",year:"Year",month:"Month",exportCsv:"Export CSV",print:"Print",
  incVsExp:"Income vs Expenses",monthlyIncome:"Monthly Income",monthlyExpenses:"Monthly Expenses",monthlyNet:"Monthly Net Balance",monthlyFinal:"Monthly Final Balance",
  yearlyIncome:"Yearly Income",yearlyExpenses:"Yearly Expenses",yearlyNet:"Yearly Net Balance",monthlyComparison:"Monthly Income and Expense Comparison",
  noData:"No data for this period.",reportOf:"Report",monthlyDetails:"Monthly Transactions (Details)",
- password:"Password",confirmPassword:"Confirm password",setupTitle:"Create your password",loginTitle:"Unlock MyPET",
+ password:"Password",confirmPassword:"Confirm password",setupTitle:"Create your password",loginTitle:"Unlock MyPET (Super)",
  setupInfo:"Your financial data is encrypted with a key protected by this password. Existing data in this browser will be encrypted when you continue.",
  pwWarn:"If you forget this password, your data cannot be recovered. There is no password reset or bypass.",
  pwShort:"Password must be at least 8 characters.",pwMismatch:"The passwords do not match.",wrongPw:"Incorrect password.",
@@ -277,7 +334,25 @@ const EN={
  dashboard:"Dashboard",homeSub:"Your personal finance overview at a glance.",totalExpense:"Total Expense",curBalance:"Current Balance",
  quick:"Quick Actions",qaIncome:"Record money received",qaExpense:"Record money spent",viewTx:"View Transactions",qaTx:"Search and manage records",
  recent7:"Recent Transactions (last 7 days)",sno:"S.No",balance:"Balance",noRecent:"No transactions in this period.",last5:"Last 5 Records",
- lockConfirm:"Lock the app now? You will need your password to unlock it.",themeTitle:"Theme",tPrint:"Print",tBackup:"Backup",tSettings:"Settings",tTheme:"Theme",tLock:"Lock"
+ lockConfirm:"Lock the app now? You will need your password or Quick PIN to unlock it.",themeTitle:"Theme",tPrint:"Print",tCsv:"Export CSV",tSettings:"Settings",tTheme:"Theme",tLock:"Lock",
+ quickPinUnlock:"Quick PIN Unlock",quickPinDesc:"Set a 4 to 6 digit numeric PIN for quick unlocking on this device. Your DEK is separately wrapped with your PIN using PBKDF2-HMAC-SHA-256.",
+ verifyMasterPw:"Verify Master Password",quickPinLabel:"Quick PIN (4–6 Digits)",quickPinPh:"Enter 4-6 digit PIN (e.g. 1234)",
+ enableQuickPin:"Enable Quick PIN",updateQuickPin:"Update Quick PIN",disableQuickPin:"Disable Quick PIN",
+ invalidPin:"Quick PIN must be 4 to 6 numeric digits.",pinEnabled:"Quick PIN enabled.",pinUpdated:"Quick PIN updated.",pinDisabled:"Quick PIN disabled.",
+ quickPinTab:"Quick PIN",masterPwTab:"Master Password",enterPin:"Enter 4–6 digit PIN",wrongPin:"Incorrect Quick PIN.",
+ pinLockout:"Too many failed PIN attempts. Quick PIN was disabled — unlock with your Master Password.",
+ autoLockProt:"Auto-Lock & Protection",autoLockTimeout:"Auto-Lock Timeout",
+ reauthLabel:"Require Master Password re-entry when editing or deleting transactions",
+ reauthPrompt:"Enter your Master Password to continue.",
+ changeMasterPw:"Change Master Password",changeMasterPwSub:"Re-wrap your 256-bit DEK with a fresh salt and updated Master Password.",
+ curMasterPw:"Current Master Password",newMasterPw:"New Master Password (min 8 chars)",confMasterPw:"Confirm New Master Password",updateMasterPw:"Update Master Password",
+ secResetTitle:"Secure Data Reset",secResetSub:"Delete encrypted transactions or permanently wipe this device's local vault.",
+ delAllTxTitle:"Delete All Encrypted Transactions Only",
+ delAllTxDesc:"Permanently deletes all encrypted transactions from this device while keeping your Categories, Settings, Master Password, and Quick PIN intact.",
+ delAllTxBtn:"Delete All Encrypted Transactions",
+ confirmDelAllTx:"Permanently delete all encrypted transactions? Categories, settings, and passwords will stay intact.",
+ allTxDeleted:"All encrypted transactions were deleted.",
+ fullWipeTitle:"Full Encrypted Vault Wipe",fullWipeSub:"Permanently erase all local data, backups, settings, and keys."
 };
 
 /* ================= SECTION 2: PURE CALCULATIONS (integer cents) ================= */
@@ -357,7 +432,7 @@ function csvCell(v){ // quotes fields; neutralises spreadsheet formula injection
 // SEC-START
 const KDF_ITER=600000; // PBKDF2-HMAC-SHA256 iterations (OWASP guidance for SHA-256)
 const MIN_PW=8;
-const BACKUP_APPS=["MyPET(Super)v1.4","MyPET(Super)v1.3","MyPET(Super)v1.2","MyPET(Super)v1.1","MyPET"]; // accepted on restore; new backups are written as MyPET(Super)v1.4
+const BACKUP_APPS=["MyPET(Super)v1.50","MyPET(Super)v1.5","MyPET(Super)v1.4","MyPET(Super)v1.3","MyPET(Super)v1.2","MyPET(Super)v1.1","MyPET"]; // accepted on restore; new backups are written as MyPET(Super)v1.50
 function b64(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
 function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 function rnd(n){return crypto.getRandomValues(new Uint8Array(n))}
@@ -746,14 +821,20 @@ const DB={
 /* ================= SECTION 4: STATE ================= */
 const S={view:"home",tx:[],cats:[],opening:0,lang:"en",theme:"light",dek:null,corrupt:0,last:0,busy:false,restore:null,imp:null,impNote:null,
   period:todayISO().slice(0,7),editId:null,addType:"income",saving:false,
+  autoLockMs:300000,reauthTx:false,hasPin:false,
+  secOpen:{pin:true,auto:true,pw:true,reset:true,wipe:false},
   filter:{q:"",from:"",to:"",type:"all",cat:"all",sort:"new"}};
 const $=id=>document.getElementById(id);
 const t=k=>EN[k]||k;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-async function loadSettings(){ // language/theme only: not financial data, stored in plain form
+async function loadSettings(){ // non-financial preferences stored in plain form
   const st=await DB.all("settings");const g=k=>{const r=st.find(x=>x.key===k);return r?r.value:undefined};
   S.lang="en";S.theme=THEMES.some(x=>x[0]===g("theme"))?g("theme"):"light";
+  const alm=g("autoLockMs");
+  S.autoLockMs=[0,60000,300000,900000,1800000].includes(alm)?alm:300000;
+  S.reauthTx=g("reauthTx")===true;
+  S.hasPin=!!g("pinAuth");
 }
 async function loadAll(){ // decrypts all financial records into memory (needs the unlocked key)
   S.corrupt=0;
@@ -862,15 +943,15 @@ function txRow(x,actions){
 
 /* ================= SECTION 6: VIEWS ================= */
 function renderNav(){
-  $("nav").innerHTML=`<div class="brand">MyPET <small style="font-size:11px;font-weight:600;opacity:.75">${APP_SHORT}</small></div>`+NAV.map(([k,ic])=>`<button data-v="${k}" class="${S.view===k?"on":""}"><span class="ic">${ic}</span><span>${esc(t(k))}</span></button>`).join("");
+  $("nav").innerHTML=`<div class="brand">${esc(APP_NAME)} <small style="font-size:11px;font-weight:600;opacity:.75">${esc(APP_SHORT)}</small></div>`+NAV.map(([k,ic])=>`<button data-v="${k}" class="${S.view===k?"on":""}"><span class="ic">${ic}</span><span>${esc(t(k))}</span></button>`).join("");
   $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.v));
-  $("title").textContent=t(S.view==="home"?"dashboard":S.view);
-  $("sub").textContent=S.view==="home"?t("homeSub"):"";
-  $("ph").textContent=S.view==="reports"?"":APP_DISPLAY+" – "+t(S.view==="home"?"dashboard":S.view)+" – "+fmtDate(todayISO());
+  $("title").textContent=S.view==="security"?t("securityTitle"):t(S.view==="home"?"dashboard":S.view);
+  $("sub").textContent=S.view==="home"?t("homeSub"):S.view==="security"?t("secSub"):"";
+  $("ph").textContent=S.view==="reports"?"":APP_DISPLAY+" – "+(S.view==="security"?t("securityTitle"):t(S.view==="home"?"dashboard":S.view))+" – "+fmtDate(todayISO());
 }
 function go(v){S.view=v;if(v!=="add")S.editId=null;render()}
 function render(){renderNav();const v=$("view");
-  ({home:viewHome,add:viewAdd,transactions:viewTx,reports:viewReports,import:viewImport,backup:viewBackup,help:viewHelp})[S.view](v);
+  ({home:viewHome,add:viewAdd,transactions:viewTx,reports:viewReports,import:viewImport,backup:viewBackup,security:viewSecurity})[S.view](v);
   window.scrollTo(0,0)}
 
 function addDaysISO(iso,n){const p=iso.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));
@@ -1011,10 +1092,35 @@ function list(){
    <div class="panel">${l.length?`<table class="txl">${l.map(x=>txRow(x,true)).join("")}</table>`:`<div class="empty">${esc(t("none"))}</div>`}</div>`;
   el.querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>txAction(b.dataset.a,+b.dataset.id));
 }
+function verifyMasterPwDlg(){return new Promise(res=>{
+  const d=openDlg(`<h2>${esc(t("verifyMasterPw"))}</h2>
+   <p class="muted" style="font-size:13px">${esc(t("reauthPrompt"))}</p>
+   <form id="vmpf" novalidate>
+    <input type="password" id="vmp" autocomplete="current-password" placeholder="${esc(t("curMasterPw"))}">
+    <div id="vmpm"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+     <button type="button" class="btn" id="vmpc">${esc(t("cancel"))}</button>
+     <button type="submit" class="btn pri" id="vmpo">${esc(t("unlock"))}</button>
+    </div>
+   </form>`);
+  const inp=d.querySelector("#vmp"),m=d.querySelector("#vmpm"),btn=d.querySelector("#vmpo");
+  d.querySelector("#vmpc").onclick=()=>{closeDlg();res(false)};
+  d.oncancel=()=>res(false);
+  d.querySelector("#vmpf").onsubmit=async e=>{
+    e.preventDefault();
+    const pw=inp.value;if(!pw)return flash(m,t("wrongPw"));
+    btn.disabled=true;flash(m,t("working"),true);
+    try{await unlockVault(pw,await getAuth());closeDlg();res(true);}
+    catch(_){btn.disabled=false;flash(m,t("wrongPw"));inp.select();}
+  };
+  setTimeout(()=>inp.focus(),20);
+})}
 async function txAction(a,id){
   const x=S.tx.find(r=>r.id===id);if(!x)return;
-  if(a==="edit"){S.editId=id;S.view="add";render()}
-  else if(a==="det"){
+  if(a==="edit"){
+    if(S.reauthTx&&!await verifyMasterPwDlg())return;
+    S.editId=id;S.view="add";render();
+  }else if(a==="det"){
     const d=openDlg(`<h2>${esc(t("details"))}</h2><table>
      <tr><th>${esc(t("type"))}</th><td>${esc(t(x.type))}</td></tr><tr><th>${esc(t("date"))}</th><td>${fmtDate(x.date)}${isValidTime(x.time)?" "+esc(x.time):""}</td></tr>
      <tr><th>${esc(t("amount"))}</th><td class="${x.type==="income"?"inc":"exp"}">${fmtMoney(x.cents)}</td></tr>
@@ -1023,7 +1129,9 @@ async function txAction(a,id){
      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="cl">${esc(t("close"))}</button></div>`);
     d.querySelector("#cl").onclick=closeDlg;
   }else if(a==="del"){
-    if(await confirmDlg(t("confirmDel"))){await DB.del("transactions",id);await loadAll();render()}
+    if(!await confirmDlg(t("confirmDel")))return;
+    if(S.reauthTx&&!await verifyMasterPwDlg())return;
+    await DB.del("transactions",id);await loadAll();render();
   }
 }
 
@@ -1100,7 +1208,6 @@ function viewReports(v){
   <div class="panel noprint" style="margin-bottom:14px"><div class="filters">
    <div><label>${esc(t("type"))}</label><select id="rm"><option value="monthly" ${isM?"selected":""}>${esc(t("monthlyReport"))}</option><option value="yearly" ${isM?"":"selected"}>${esc(t("yearlyReport"))}</option></select></div>
    <div><label>${esc(t(isM?"month":"year"))}</label>${isM?`<input type="month" id="rp" value="${esc(R.month)}">`:`<select id="rp">${years.map(y=>`<option ${y===R.year?"selected":""}>${y}</option>`).join("")}</select>`}</div>
-   <div><label>&nbsp;</label><div class="row"><button class="btn" id="rc">${esc(t("exportCsv"))}</button><button class="btn" id="rpnt">${esc(t("print"))}</button></div></div>
   </div></div>
   <div class="printhead"><b>MyPET – ${esc(t(isM?"monthlyReport":"yearlyReport"))}: ${esc(label)}</b></div>
   <div class="cards">
@@ -1115,18 +1222,25 @@ function viewReports(v){
   </div>${table}`:`<div class="panel"><div class="empty">${esc(t("noData"))}</div></div>`}`;
   $("rm").onchange=e=>{R.mode=e.target.value;render()};
   $("rp").onchange=e=>{const val=e.target.value;if(isM){if(/^\d{4}-\d{2}$/.test(val))R.month=val}else R.year=val;render()};
-  $("rpnt").onclick=()=>window.print();
-  $("rc").onclick=()=>exportCsv(from,to,label);
 }
-function exportCsv(from,to,label){
-  const rows=S.tx.filter(x=>x.date>=from&&x.date<=to).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+function exportCsv(from,to,label,customRows){
+  const rows=(customRows||S.tx.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to))).slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
   const head=["Date","Type","Category","Description","Amount (EUR)","Payment Method","Notes"];
   const lines=[head.map(csvCell).join(",")];
   for(const x of rows)lines.push([x.date,x.type,csvCell(x.category),csvCell(x.description),
-    centsToDecimal(x.type==="income"?x.cents:-x.cents),csvCell(x.method),csvCell(x.notes)].map((c,i)=>i===0||i===1||i===4?c:c).join(","));
-  const blob=new Blob(["﻿"+lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MyPET-report-"+label+".csv";
+    centsToDecimal(x.type==="income"?x.cents:-x.cents),csvCell(x.method),csvCell(x.notes)].join(","));
+  const blob=new Blob(["\uFEFF"+lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MyPET-"+label+".csv";
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportCurrentCsv(){
+  if(S.view==="reports"){
+    const R=S.rep,isM=R.mode==="monthly";
+    if(isM){const r=monthRange(R.month);return exportCsv(r.from,r.to,"report-"+R.month)}
+    return exportCsv(R.year+"-01-01",R.year+"-12-31","report-"+R.year);
+  }
+  if(S.view==="transactions")return exportCsv("","","transactions-"+todayISO(),filteredTx());
+  return exportCsv("","","transactions-all-"+todayISO());
 }
 
 /* ---- Import PDF (Phase 4): PDF.js text extraction -> preview -> confirmed import ---- */
@@ -1282,31 +1396,112 @@ async function importConfirm(){
   }catch(e){flash(m,t("errGeneric")+e.message);if($("ib"))$("ib").disabled=false}
   S.saving=false;
 }
-function viewHelp(v){
+function helpHTML(){
   const H=[
-   ["Top bar icons","Use the icons at the top right: Print (prints the current page), Backup, Settings, Theme (click to cycle: Light, Dark, Green, Blue, Gray) and Lock (asks for confirmation first). The date and time are shown next to them."],
+   ["Top bar icons","Use the icons at the top right: Print (prints the current page), Export CSV (downloads transactions as CSV — filtered period on Reports/Transactions or all records), Settings (also contains Help & Guide), Theme (click to cycle: Light, Dark, Green, Blue, Gray) and Lock (asks for confirmation first). The date and time are shown next to them."],
    ["Last 5 records","After you save a new entry on the ADD page, the five most recently added records appear below the form so you can check, edit or delete them."],
-   ["Adding income","Open ADD, choose ADD INCOME, enter date, amount, category and description, then Save."],
-   ["Adding expenses","Choose ADD EXPENSE and follow the same steps. Amounts use up to two decimals, e.g. 12.50."],
-   ["Viewing reports","Open REPORTS, choose Monthly or Yearly, then pick the month or year. You will see totals, the Income vs Expenses chart and expenses by category. Use Export CSV to download the period's transactions, or Print for a printable report."],
+   ["Adding income","Open ADD, choose Income, enter category, payment method, date & time, amount and description, then Save Income."],
+   ["Adding expenses","Choose Expense and follow the same steps. Amounts use up to two decimals, e.g. 12.50."],
+   ["Viewing reports","Open REPORTS, choose Monthly or Yearly, then pick the month or year. You will see totals, the Income vs Expenses chart and expenses by category. Use the top bar Export CSV or Print icon to export or print."],
    ["Importing PDFs","Open IMPORT PDF, choose a text-based bank statement PDF and press Read PDF. Review the extracted rows: correct dates, amounts, descriptions and categories, and untick rows you do not want (for example transfers between your own accounts). Rows marked as possible duplicates or uncertain are unselected by default. Nothing is saved until you press Import selected and confirm. Scanned PDFs are not supported."],
-   ["Creating / restoring backups","Open BACKUP. To create one, choose a backup password (at least 8 characters) and download the encrypted file. To restore, select the file, enter its password, check the preview, then confirm. A safety backup of your current data is downloaded first. Passwords cannot be recovered if you forget them, so store them safely and keep backup files in more than one place."]];
-  v.innerHTML=`<div class="panel">${H.map(([a,b])=>`<h2>${esc(a)}</h2><p class="muted">${esc(b)}</p>`).join("")}</div>`;
+   ["Creating / restoring backups","Open BACKUP. To create one, choose a backup password (at least 8 characters) and download the encrypted file. To restore, select the file, enter its password, check the preview, then confirm. A safety backup of your current data is downloaded first. Passwords cannot be recovered if you forget them, so store them safely and keep backup files in more than one place."],
+   ["Security","Open SECURITY to set up a 4–6 digit Quick PIN unlock, configure Auto-Lock timeout and edit/delete Master Password protection, change your Master Password, delete all encrypted transactions, or wipe the local encrypted vault."]];
+  return H.map(([a,b])=>`<h3>${esc(a)}</h3><p class="muted">${esc(b)}</p>`).join("");
+}
+function helpDialog(){
+  const d=openDlg(`<h2>${esc(t("help"))}</h2><div class="help-list">${helpHTML()}</div>
+   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" id="hb">← ${esc(t("settings"))}</button><button class="btn pri" id="hc">${esc(t("close"))}</button></div>`);
+  d.classList.remove("set-dlg");
+  d.classList.add("help-dlg");
+  const cleanup=()=>d.classList.remove("help-dlg");
+  d.querySelector("#hb").onclick=()=>{cleanup();settingsDialog()};
+  d.querySelector("#hc").onclick=()=>{cleanup();closeDlg()};
+  d.oncancel=cleanup;
 }
 
 /* ================= SECTION 7: SETTINGS ================= */
+async function checkForAppUpdate(msgEl,btn){
+  if(!navigator.onLine){flash(msgEl,t("updateOffline"));return}
+  btn.disabled=true;btn.classList.add("spin");
+  const lbl=btn.querySelector("span");if(lbl)lbl.textContent=t("checkingUpdate");
+  flash(msgEl,"");
+  try{
+    let hasUpdate=false,remoteVer="";
+    if("serviceWorker" in navigator){
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(reg){
+        await reg.update().catch(()=>{});
+        if(reg.installing){
+          await new Promise(res=>{
+            const sw=reg.installing;
+            const done=()=>res();
+            const timer=setTimeout(done,2500);
+            sw.addEventListener("statechange",()=>{
+              if(sw.state==="installed"||sw.state==="activated"||sw.state==="redundant"){clearTimeout(timer);done();}
+            });
+          });
+        }
+        if(reg.waiting)hasUpdate=true;
+      }
+    }
+    try{
+      const r=await fetch("/manifest.webmanifest?t="+Date.now(),{cache:"no-store"});
+      if(r.ok){
+        const mf=await r.json();
+        const m=/v\d+(?:\.\d+)?/.exec(mf&&mf.name||"");
+        if(m)remoteVer=m[0];
+        if(remoteVer&&remoteVer!==APP_SHORT)hasUpdate=true;
+      }
+    }catch(_){}
+    if(hasUpdate||pwaUpdateWaiting){
+      msgEl.innerHTML=`<div class="msg ok" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>${esc(t("updateFound"))}${remoteVer?" ("+esc(remoteVer)+")":""}</span><button type="button" class="btn pri sm" id="updReloadBtn">${esc(t("reloadNow"))}</button></div>`;
+      const rb=msgEl.querySelector("#updReloadBtn");
+      if(rb)rb.onclick=async()=>{
+        if("serviceWorker" in navigator){
+          const reg=await navigator.serviceWorker.getRegistration();
+          if(reg&&reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+        }
+        location.reload();
+      };
+    }else{
+      flash(msgEl,t("upToDate")+" ("+APP_DISPLAY+")",true);
+    }
+  }catch(e){
+    flash(msgEl,t("errGeneric")+e.message);
+  }
+  btn.disabled=false;btn.classList.remove("spin");
+  if(lbl)lbl.textContent=t("checkUpdate");
+}
 function settingsDialog(msg){
   const d=openDlg(`<h2>${esc(t("settings"))}</h2>
    <label>${esc(t("theme"))}</label><select id="st">${THEMES.map(([k,n])=>`<option value="${k}" ${S.theme===k?"selected":""}>${n}</option>`).join("")}</select>
    <label>${esc(t("opening"))} (€) – may be negative</label>
    <div class="row"><input id="so_" inputmode="decimal" value="${(S.opening/100).toFixed(2)}" style="flex:1"><button class="btn pri" id="sb">${esc(t("saveOpening"))}</button></div>
    <div id="sm">${msg?`<div class="msg ${msg.ok?"ok":"err"}">${esc(msg.t)}</div>`:""}</div>
-   <button class="btn" id="scp" style="margin-top:6px">${esc(t("changePw"))}</button>
-   <h2 style="margin-top:16px">${esc(t("info"))}</h2>
-   <p class="muted" style="font-size:13px">${APP_DISPLAY}<br>${esc(t("currency"))}<br>${esc(t("dateFmt"))}<br>${esc(t("storageNote"))}</p>
-   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn dng" id="sr">${esc(t("reset"))}</button><button class="btn" id="sc">${esc(t("close"))}</button></div>`);
-  d.querySelector("#sc").onclick=closeDlg;
-  d.querySelector("#scp").onclick=()=>changePwDialog();
+   <div class="row" style="margin-top:10px"><button class="btn" id="sh">${esc(t("help"))}</button><button class="btn" id="ssec">${esc(t("securityTitle"))}</button></div>
+   <div class="appinfo-card">
+    <div class="appinfo-head">
+     <h2>${esc(t("info"))}</h2>
+     <button type="button" class="btn-upd" id="sUpd"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>${esc(t("checkUpdate"))}</span></button>
+    </div>
+    <div class="appinfo-ver">${esc(APP_DISPLAY)}</div>
+    <div class="appinfo-by">${esc(APP_AUTHOR)}</div>
+    <div class="appinfo-meta">
+     <div>${esc(t("currency"))}</div>
+     <div>${esc(t("dateFmt"))}</div>
+     <div style="margin-top:6px">${esc(t("storageNote"))}</div>
+    </div>
+    <div id="updMsg"></div>
+   </div>
+   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn dng" id="sr">${esc(t("reset"))}</button><button class="btn" id="sc">${esc(t("close"))}</button></div>`);
+  d.classList.remove("help-dlg");
+  d.classList.add("set-dlg");
+  const cleanup=()=>d.classList.remove("set-dlg");
+  d.oncancel=cleanup;
+  d.querySelector("#sc").onclick=()=>{cleanup();closeDlg()};
+  d.querySelector("#sh").onclick=()=>{cleanup();helpDialog()};
+  d.querySelector("#ssec").onclick=()=>{cleanup();closeDlg();go("security")};
+  d.querySelector("#sUpd").onclick=()=>checkForAppUpdate(d.querySelector("#updMsg"),d.querySelector("#sUpd"));
   d.querySelector("#st").onchange=async e=>{S.theme=e.target.value;applyTheme();await setSetting("theme",S.theme)};
   d.querySelector("#sb").onclick=async()=>{
     const raw=d.querySelector("#so_").value.trim();
@@ -1314,44 +1509,298 @@ function settingsDialog(msg){
     if(c===null)return settingsDialog({t:t("invalidAmt"),ok:false});
     S.opening=neg?-c:c;await saveOpening(S.opening);render();settingsDialog({t:t("noteSet"),ok:true});};
   d.querySelector("#sr").onclick=async()=>{
+    cleanup();
     if(!await confirmDlg(t("confirmReset")))return settingsDialog();
     await DB.atomic(s=>{s.tx.clear();s.cat.clear();s.set.delete("openingEnc")});
     await loadAll();await seedCategories();S.filter={q:"",from:"",to:"",type:"all",cat:"all",sort:"new"};S.editId=null;S.view="home";render();closeDlg();};
 }
 
+/* ================= SECTION 7A: SECURITY VIEW ================= */
+const EYE_SVG=`<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>`;
+function autoLockLabel(ms){
+  if(ms===0)return "Never";
+  return Math.round(ms/60000)+" min timeout";
+}
+function viewSecurity(v){
+  const op=S.secOpen;
+  const protTxt=autoLockLabel(S.autoLockMs)+" · Protection "+(S.reauthTx?"ON":"OFF");
+  v.innerHTML=`<div class="sec-wrap">
+   <div class="sec-grid2">
+    <div class="sec-card">
+     <div class="sec-card-head">
+      <div>
+       <div class="sec-card-title" style="color:var(--inc)"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span>${esc(t("quickPinUnlock"))}</span></div>
+       <div class="sec-card-sub" id="secPinStat">${S.hasPin?"Configured":"Not Configured"}</div>
+      </div>
+      <button type="button" class="sec-collapse" data-col="pin" aria-label="Toggle">${op.pin?"−":"+"}</button>
+     </div>
+     ${op.pin?`<div class="sec-body">
+      <p class="sec-desc">${esc(t("quickPinDesc"))}</p>
+      <form id="secPinForm" novalidate>
+       <label for="secPinMp">${esc(t("verifyMasterPw"))}</label>
+       <input type="password" id="secPinMp" autocomplete="current-password">
+       <label for="secPinVal">${esc(t("quickPinLabel"))}</label>
+       <div class="pw-wrap">
+        <input type="password" inputmode="numeric" maxlength="6" id="secPinVal" placeholder="${esc(t("quickPinPh"))}" autocomplete="off">
+        <button type="button" class="pw-eye" id="secPinEye" aria-label="Toggle PIN visibility">${EYE_SVG}</button>
+       </div>
+       <div id="secPinMsg"></div>
+       <div class="row" style="margin-top:14px">
+        <button type="submit" class="btn btn-sec-green" id="secPinBtn" style="flex:1">${esc(t(S.hasPin?"updateQuickPin":"enableQuickPin"))}</button>
+        ${S.hasPin?`<button type="button" class="btn dng" id="secPinDis">${esc(t("disableQuickPin"))}</button>`:""}
+       </div>
+      </form>
+     </div>`:""}
+    </div>
+
+    <div class="sec-card">
+     <div class="sec-card-head">
+      <div>
+       <div class="sec-card-title" style="color:var(--inc)"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>${esc(t("autoLockProt"))}</span></div>
+       <div class="sec-card-sub" id="secAutoStat">${esc(protTxt)}</div>
+      </div>
+      <button type="button" class="sec-collapse" data-col="auto" aria-label="Toggle">${op.auto?"−":"+"}</button>
+     </div>
+     ${op.auto?`<div class="sec-body">
+      <label for="secAutoSel">${esc(t("autoLockTimeout"))}</label>
+      <select id="secAutoSel">
+       <option value="60000" ${S.autoLockMs===60000?"selected":""}>1 minute of inactivity</option>
+       <option value="300000" ${S.autoLockMs===300000?"selected":""}>5 minutes of inactivity</option>
+       <option value="900000" ${S.autoLockMs===900000?"selected":""}>15 minutes of inactivity</option>
+       <option value="1800000" ${S.autoLockMs===1800000?"selected":""}>30 minutes of inactivity</option>
+       <option value="0" ${S.autoLockMs===0?"selected":""}>Never (manual lock only)</option>
+      </select>
+      <label class="sec-chk"><input type="checkbox" id="secReauth" ${S.reauthTx?"checked":""}><span>${esc(t("reauthLabel"))}</span></label>
+     </div>`:""}
+    </div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-card-head">
+     <div>
+      <div class="sec-card-title" style="color:var(--inc)"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>${esc(t("changeMasterPw"))}</span></div>
+      <div class="sec-card-sub">${esc(t("changeMasterPwSub"))}</div>
+     </div>
+     <button type="button" class="sec-collapse" data-col="pw" aria-label="Toggle">${op.pw?"−":"+"}</button>
+    </div>
+    ${op.pw?`<div class="sec-body">
+     <form id="secPwForm" novalidate>
+      <div class="sec-grid3">
+       <div><label for="secCp0">${esc(t("curMasterPw"))}</label><input type="password" id="secCp0" autocomplete="current-password"></div>
+       <div><label for="secCp1">${esc(t("newMasterPw"))}</label><input type="password" id="secCp1" autocomplete="new-password"></div>
+       <div><label for="secCp2">${esc(t("confMasterPw"))}</label><input type="password" id="secCp2" autocomplete="new-password"></div>
+      </div>
+      <div id="secPwMsg"></div>
+      <div style="margin-top:14px"><button type="submit" class="btn btn-sec-green" id="secPwBtn">${esc(t("updateMasterPw"))}</button></div>
+     </form>
+    </div>`:""}
+   </div>
+
+   <div class="sec-danger-card">
+    <div class="sec-card-head">
+     <div>
+      <div class="sec-card-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${esc(t("secResetTitle"))}</span></div>
+      <div class="sec-card-sub">${esc(t("secResetSub"))}</div>
+     </div>
+     <button type="button" class="sec-collapse" data-col="reset" aria-label="Toggle">${op.reset?"−":"+"}</button>
+    </div>
+    ${op.reset?`<div class="sec-body">
+     <div class="sec-warn-box">
+      <h3>${esc(t("delAllTxTitle"))} (${S.tx.length})</h3>
+      <p class="sec-desc">${esc(t("delAllTxDesc"))}</p>
+      <div id="secDelTxMsg"></div>
+      <button type="button" class="btn btn-sec-amber" id="secDelTxBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>${esc(t("delAllTxBtn"))}</span></button>
+     </div>
+     <div class="sec-wipe-box">
+      <div class="sec-wipe-head">
+       <div><h3>${esc(t("fullWipeTitle"))}</h3><div class="sec-card-sub">${esc(t("fullWipeSub"))}</div></div>
+       <button type="button" class="sec-collapse" data-col="wipe" aria-label="Toggle">${op.wipe?"−":"+"}</button>
+      </div>
+      ${op.wipe?`<div style="margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,#ef4444 25%,var(--border))">
+       <p class="sec-desc">${esc(t("eraseInfo"))}</p>
+       <input id="secWipeInp" autocomplete="off" placeholder="Type DELETE to confirm">
+       <div id="secWipeMsg"></div>
+       <button type="button" class="btn btn-sec-red" id="secWipeBtn" style="margin-top:10px">${esc(t("eraseBtn"))}</button>
+      </div>`:""}
+     </div>
+    </div>`:""}
+   </div>
+  </div>`;
+
+  v.querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{const k=b.dataset.col;op[k]=!op[k];render()});
+
+  if(op.pin){
+    const eye=$("secPinEye"),inp=$("secPinVal"),mp=$("secPinMp"),pm=$("secPinMsg"),pbtn=$("secPinBtn");
+    inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,"").slice(0,6)};
+    eye.onclick=()=>{inp.type=inp.type==="password"?"text":"password"};
+    $("secPinForm").onsubmit=async e=>{
+      e.preventDefault();
+      const pw=mp.value,pin=inp.value.trim();
+      if(!pw)return flash(pm,t("wrongPw"));
+      if(!/^\d{4,6}$/.test(pin))return flash(pm,t("invalidPin"));
+      pbtn.disabled=true;flash(pm,t("working"),true);
+      try{await unlockVault(pw,await getAuth())}catch(_){pbtn.disabled=false;return flash(pm,t("wrongPw"))}
+      try{
+        const wasOn=S.hasPin;
+        const wrapped=await wrapDek(S.dek,pin);
+        await DB.atomic(s=>{s.set.put({key:"pinAuth",value:wrapped});s.set.put({key:"pinFails",value:0})});
+        S.hasPin=true;mp.value="";inp.value="";
+        $("secPinStat").textContent="Configured";
+        pbtn.textContent=t("updateQuickPin");
+        if(!wasOn){render();flash($("secPinMsg"),t("pinEnabled"),true)}
+        else flash(pm,t("pinUpdated"),true);
+      }catch(err){flash(pm,t("errGeneric")+err.message)}
+      if($("secPinBtn"))$("secPinBtn").disabled=false;
+    };
+    const dis=$("secPinDis");
+    if(dis)dis.onclick=async()=>{
+      const pw=mp.value;
+      if(!pw)return flash(pm,t("wrongPw"));
+      dis.disabled=true;flash(pm,t("working"),true);
+      try{await unlockVault(pw,await getAuth())}catch(_){dis.disabled=false;return flash(pm,t("wrongPw"))}
+      try{
+        await DB.atomic(s=>{s.set.delete("pinAuth");s.set.delete("pinFails")});
+        S.hasPin=false;mp.value="";inp.value="";
+        render();flash($("secPinMsg"),t("pinDisabled"),true);
+      }catch(err){flash(pm,t("errGeneric")+err.message);dis.disabled=false}
+    };
+  }
+
+  if(op.auto){
+    const syncAuto=()=>{$("secAutoStat").textContent=autoLockLabel(S.autoLockMs)+" · Protection "+(S.reauthTx?"ON":"OFF")};
+    $("secAutoSel").onchange=async e=>{
+      const vMs=+e.target.value;
+      S.autoLockMs=[0,60000,300000,900000,1800000].includes(vMs)?vMs:300000;
+      S.last=Date.now();
+      await setSetting("autoLockMs",S.autoLockMs);
+      syncAuto();
+    };
+    $("secReauth").onchange=async e=>{
+      S.reauthTx=e.target.checked;
+      await setSetting("reauthTx",S.reauthTx);
+      syncAuto();
+    };
+  }
+
+  if(op.pw){
+    $("secPwForm").onsubmit=async e=>{
+      e.preventDefault();
+      const a=$("secCp0").value,b=$("secCp1").value,c=$("secCp2").value,m=$("secPwMsg"),btn=$("secPwBtn");
+      if(b.length<MIN_PW)return flash(m,t("pwShort"));
+      if(b!==c)return flash(m,t("pwMismatch"));
+      btn.disabled=true;flash(m,t("working"),true);
+      try{await unlockVault(a,await getAuth())}catch(_){btn.disabled=false;return flash(m,t("wrongPw"))}
+      try{
+        await DB.put("settings",{key:"auth",value:await wrapDek(S.dek,b)});
+        ["secCp0","secCp1","secCp2"].forEach(id=>$(id).value="");
+        flash(m,t("pwChanged"),true);
+      }catch(err){flash(m,t("errGeneric")+err.message)}
+      btn.disabled=false;
+    };
+  }
+
+  if(op.reset){
+    $("secDelTxBtn").onclick=async()=>{
+      const m=$("secDelTxMsg"),btn=$("secDelTxBtn");
+      if(!await confirmDlg(t("confirmDelAllTx")))return;
+      if(S.reauthTx&&!await verifyMasterPwDlg())return;
+      btn.disabled=true;
+      try{
+        await DB.clear("transactions");
+        await loadAll();
+        render();
+        flash($("secDelTxMsg"),t("allTxDeleted"),true);
+      }catch(err){flash(m,t("errGeneric")+err.message);if($("secDelTxBtn"))$("secDelTxBtn").disabled=false}
+    };
+    if(op.wipe)$("secWipeBtn").onclick=async()=>{
+      const m=$("secWipeMsg");
+      if($("secWipeInp").value.trim()!=="DELETE")return flash(m,t("eraseInfo"));
+      await DB.atomic(s=>{s.tx.clear();s.cat.clear();["auth","pinAuth","pinFails","openingEnc","opening","autoLockMs","reauthTx"].forEach(k=>s.set.delete(k))});
+      S.hasPin=false;S.autoLockMs=300000;S.reauthTx=false;S.dek=null;S.tx=[];S.cats=[];S.opening=0;
+      showLock("setup");
+    };
+  }
+}
+
 /* ================= SECTION 7B: LOGIN, LOCK, PASSWORD ================= */
-const IDLE_MS=5*60*1000;
-const getAuth=async()=>{const r=(await DB.all("settings")).find(x=>x.key==="auth");return r?r.value:null};
+const getSetting=async k=>{const r=(await DB.all("settings")).find(x=>x.key===k);return r?r.value:null};
+const getAuth=()=>getSetting("auth");
+const getPinAuth=()=>getSetting("pinAuth");
 function hideLock(){$("lock").style.display="none"}
-function showLock(mode,note){
+async function showLock(mode,note){
   const el=$("lock"),setup=mode==="setup";el.style.display="flex";
-  el.innerHTML=`<div class="panel lockbox"><div class="brand">MyPET <small style="font-size:11px;font-weight:600;opacity:.75">${APP_SHORT}</small></div>
-   <h2>${esc(t(setup?"setupTitle":"loginTitle"))}</h2>
-   ${setup?`<p class="muted" style="font-size:13px">${esc(t("setupInfo"))}</p><div class="msg err" style="font-size:13px">${esc(t("pwWarn"))}</div>`:""}
-   <form id="lf" novalidate>
-    <label>${esc(t("password"))}</label><input type="password" id="lp" autocomplete="${setup?"new-password":"current-password"}">
-    ${setup?`<label>${esc(t("confirmPassword"))}</label><input type="password" id="lp2" autocomplete="new-password">`:""}
-    <div id="lm">${note?`<div class="msg ${note.ok?"ok":"err"}">${esc(note.t)}</div>`:""}</div>
-    <button class="btn pri" id="lb" type="submit" style="width:100%;margin-top:10px">${esc(t(setup?"setPassword":"unlock"))}</button>
-   </form>
-   ${setup?"":`<p style="text-align:center;margin-top:14px"><button class="btn sm dng" id="lforgot" type="button">${esc(t("forgot"))}</button></p>`}
-   </div>`;
-  $("lf").onsubmit=async e=>{
-    e.preventDefault();if(S.busy)return;
-    const pw=$("lp").value,m=$("lm");
-    if(setup){if(pw.length<MIN_PW)return flash(m,t("pwShort"));if(pw!==$("lp2").value)return flash(m,t("pwMismatch"))}
-    else if(!pw)return flash(m,t("wrongPw"));
-    S.busy=true;$("lb").disabled=true;flash(m,t("working"),true);
-    try{await (setup?doSetup(pw):doUnlock(pw))}
-    catch(err){S.busy=false;showLock(mode,{t:err.message==="BAD_PW"?t("wrongPw"):t("errGeneric")+err.message});return}
-    S.busy=false;
+  const pinAuth=setup?null:await getPinAuth();
+  S.hasPin=!!pinAuth;
+  let usePin=!setup&&S.hasPin;
+  const draw=(curNote)=>{
+    el.innerHTML=`<div class="panel lockbox"><div class="brand">${esc(APP_NAME)} <small style="font-size:11px;font-weight:600;opacity:.75">${esc(APP_SHORT)}</small></div>
+     <h2>${esc(t(setup?"setupTitle":"loginTitle"))}</h2>
+     ${setup?`<p class="muted" style="font-size:13px">${esc(t("setupInfo"))}</p><div class="msg err" style="font-size:13px">${esc(t("pwWarn"))}</div>`:""}
+     ${!setup&&S.hasPin?`<div class="rec-seg" style="margin:10px 0 12px"><button type="button" id="tabPin" class="${usePin?"on i":""}">${esc(t("quickPinTab"))}</button><button type="button" id="tabMp" class="${usePin?"":"on i"}">${esc(t("masterPwTab"))}</button></div>`:""}
+     <form id="lf" novalidate>
+      ${usePin?`<label>${esc(t("quickPinLabel"))}</label>
+       <div class="pw-wrap"><input type="password" inputmode="numeric" maxlength="6" id="lp" placeholder="${esc(t("enterPin"))}" autocomplete="off"><button type="button" class="pw-eye" id="lpeye" aria-label="Toggle PIN">${EYE_SVG}</button></div>`
+      :`<label>${esc(t("password"))}</label><input type="password" id="lp" autocomplete="${setup?"new-password":"current-password"}">
+       ${setup?`<label>${esc(t("confirmPassword"))}</label><input type="password" id="lp2" autocomplete="new-password">`:""}`}
+      <div id="lm">${curNote?`<div class="msg ${curNote.ok?"ok":"err"}">${esc(curNote.t)}</div>`:""}</div>
+      <button class="btn pri" id="lb" type="submit" style="width:100%;margin-top:10px">${esc(t(setup?"setPassword":"unlock"))}</button>
+     </form>
+     ${setup?"":`<p style="text-align:center;margin-top:14px"><button class="btn sm dng" id="lforgot" type="button">${esc(t("forgot"))}</button></p>`}
+     </div>`;
+    if(!setup&&S.hasPin){
+      $("tabPin").onclick=()=>{usePin=true;draw(null)};
+      $("tabMp").onclick=()=>{usePin=false;draw(null)};
+    }
+    if(usePin){
+      $("lp").oninput=()=>{$("lp").value=$("lp").value.replace(/\D/g,"").slice(0,6)};
+      $("lpeye").onclick=()=>{$("lp").type=$("lp").type==="password"?"text":"password"};
+    }
+    $("lf").onsubmit=async e=>{
+      e.preventDefault();if(S.busy)return;
+      const val=$("lp").value,m=$("lm");
+      if(setup){if(val.length<MIN_PW)return flash(m,t("pwShort"));if(val!==$("lp2").value)return flash(m,t("pwMismatch"))}
+      else if(usePin){if(!/^\d{4,6}$/.test(val))return flash(m,t("invalidPin"))}
+      else if(!val)return flash(m,t("wrongPw"));
+      S.busy=true;$("lb").disabled=true;flash(m,t("working"),true);
+      try{
+        if(setup)await doSetup(val);
+        else if(usePin)await doUnlockPin(val);
+        else await doUnlock(val);
+      }catch(err){
+        S.busy=false;
+        if(err.message==="PIN_LOCKOUT"){S.hasPin=false;usePin=false;draw({t:t("pinLockout")})}
+        else if(err.message==="BAD_PIN"){draw({t:t("wrongPin")})}
+        else{draw({t:err.message==="BAD_PW"?t("wrongPw"):t("errGeneric")+err.message})}
+        return;
+      }
+      S.busy=false;
+    };
+    if(!setup)$("lforgot").onclick=eraseDialog;
+    $("lp").focus();
   };
-  if(!setup)$("lforgot").onclick=eraseDialog;
-  $("lp").focus();
+  draw(note);
 }
 async function doUnlock(pw){
   let dek;
   try{dek=await unlockVault(pw,await getAuth())}catch(e){throw new Error("BAD_PW")}
+  await setSetting("pinFails",0);
+  S.dek=dek;await enterApp();
+}
+async function doUnlockPin(pin){
+  const pa=await getPinAuth();
+  if(!pa)throw new Error("PIN_LOCKOUT");
+  let dek;
+  try{dek=await unlockVault(pin,pa)}
+  catch(_){
+    const fails=((await getSetting("pinFails"))||0)+1;
+    if(fails>=5){
+      await DB.atomic(s=>{s.set.delete("pinAuth");s.set.delete("pinFails")});
+      throw new Error("PIN_LOCKOUT");
+    }
+    await setSetting("pinFails",fails);
+    throw new Error("BAD_PIN");
+  }
+  await setSetting("pinFails",0);
   S.dek=dek;await enterApp();
 }
 async function doSetup(pw){ // creates the vault and encrypts any existing plaintext data in ONE transaction
@@ -1367,7 +1816,7 @@ async function doSetup(pw){ // creates the vault and encrypts any existing plain
   S.dek=dek;await enterApp();
 }
 async function enterApp(){
-  await loadAll();await seedCategories();
+  await loadSettings();await loadAll();await seedCategories();
   S.last=Date.now();S.view="home";hideLock();render();startIdleWatch();
 }
 async function cycleTheme(){
@@ -1389,7 +1838,10 @@ function startIdleWatch(){
   if(idleTimer)return;
   const touch=()=>{S.last=Date.now()};
   ["pointerdown","pointermove","keydown","touchstart","scroll","wheel","input"].forEach(ev=>document.addEventListener(ev,touch,{passive:true,capture:true}));
-  const check=()=>{if(S.dek&&Date.now()-S.last>=IDLE_MS)lockApp(t("autoLocked"))};
+  const check=()=>{if(S.dek&&S.autoLockMs>0&&Date.now()-S.last>=S.autoLockMs){
+    const mins=Math.round(S.autoLockMs/60000);
+    lockApp("Locked after "+mins+" minute"+(mins===1?"":"s")+" of inactivity.");
+  }};
   idleTimer=setInterval(check,5000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
 }
@@ -1399,27 +1851,9 @@ function eraseDialog(){
   d.querySelector("#en").onclick=closeDlg;
   d.querySelector("#ey").onclick=async()=>{
     if(d.querySelector("#ec").value.trim()!=="DELETE")return flash(d.querySelector("#em"),t("eraseInfo"));
-    await DB.atomic(s=>{s.tx.clear();s.cat.clear();["auth","openingEnc","opening"].forEach(k=>s.set.delete(k))});
+    await DB.atomic(s=>{s.tx.clear();s.cat.clear();["auth","pinAuth","pinFails","openingEnc","opening","autoLockMs","reauthTx"].forEach(k=>s.set.delete(k))});
+    S.hasPin=false;S.autoLockMs=300000;S.reauthTx=false;
     closeDlg();showLock("setup");
-  };
-}
-function changePwDialog(){
-  const d=openDlg(`<h2>${esc(t("changePw"))}</h2><div class="msg err" style="font-size:13px">${esc(t("pwWarn"))}</div>
-   <label>${esc(t("currentPw"))}</label><input type="password" id="cp0" autocomplete="current-password">
-   <label>${esc(t("newPw"))}</label><input type="password" id="cp1" autocomplete="new-password">
-   <label>${esc(t("confirmPassword"))}</label><input type="password" id="cp2" autocomplete="new-password">
-   <div id="cm2"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="cpx">${esc(t("close"))}</button><button class="btn pri" id="cps">${esc(t("save"))}</button></div>`);
-  const m=d.querySelector("#cm2");
-  d.querySelector("#cpx").onclick=closeDlg;
-  d.querySelector("#cps").onclick=async()=>{
-    const a=d.querySelector("#cp0").value,b=d.querySelector("#cp1").value,c=d.querySelector("#cp2").value,btn=d.querySelector("#cps");
-    if(b.length<MIN_PW)return flash(m,t("pwShort"));if(b!==c)return flash(m,t("pwMismatch"));
-    btn.disabled=true;flash(m,t("working"),true);
-    try{await unlockVault(a,await getAuth())}catch(e){btn.disabled=false;return flash(m,t("wrongPw"))}
-    try{await DB.put("settings",{key:"auth",value:await wrapDek(S.dek,b)});flash(m,t("pwChanged"),true);
-      ["#cp0","#cp1","#cp2"].forEach(i=>d.querySelector(i).value="")}
-    catch(e){flash(m,t("errGeneric")+e.message)}
-    btn.disabled=false;
   };
 }
 
@@ -1513,7 +1947,16 @@ async function restoreConfirm(){
 }
 
 /* ================= SECTION 8: STARTUP & PWA ================= */
-let pwaDeferred=null;
+let pwaDeferred=null,pwaUpdateWaiting=false;
+function showUpdateReadyBanner(){
+  if($("pwaUpdBanner"))return;
+  const b=document.createElement("div");
+  b.id="pwaUpdBanner";b.className="pwa-banner noprint";
+  b.innerHTML=`<img src="/pwa-192x192.png" alt="MyPET (Super)"><div class="pt"><b>New Update Available</b><span>Reload to switch to the latest version</span></div><button type="button" class="btn pri sm" id="pwaUpdGo">Reload</button><button type="button" class="rec-x" id="pwaUpdClose" aria-label="Close">✕</button>`;
+  document.body.appendChild(b);
+  b.querySelector("#pwaUpdGo").onclick=()=>location.reload();
+  b.querySelector("#pwaUpdClose").onclick=()=>b.remove();
+}
 function initPWA(){
   const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent||"");
@@ -1522,6 +1965,20 @@ function initPWA(){
   window.addEventListener("online",syncNet);
   window.addEventListener("offline",syncNet);
   syncNet();
+  if("serviceWorker" in navigator){
+    let hadCtrl=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(!hadCtrl){hadCtrl=true;return}
+      pwaUpdateWaiting=true;
+      if(!S.dek)location.reload();
+      else showUpdateReadyBanner();
+    });
+    document.addEventListener("visibilitychange",()=>{
+      if(!document.hidden&&navigator.onLine){
+        navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});
+      }
+    });
+  }
   if(isStandalone)return;
   const showUI=autoBanner=>{
     if(btn)btn.style.display="inline-flex";
@@ -1566,7 +2023,7 @@ function initPWA(){
     initPWA();
     await DB.open();await loadSettings();applyTheme();
     $("tbPrint").onclick=()=>window.print();
-    $("tbBackup").onclick=()=>go("backup");
+    $("tbCsv").onclick=exportCurrentCsv;
     $("tbSettings").onclick=()=>settingsDialog();
     $("tbTheme").onclick=cycleTheme;
     $("tbLock").onclick=lockClick;

@@ -22,8 +22,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'MyPET (Super) v1.4 – My Personal Expense Tracker',
-          short_name: 'MyPET',
+          name: 'MyPET (Super) v1.50 – My Personal Expense Tracker',
+          short_name: 'MyPET Super',
           description: 'My Personal Expense Tracker',
           theme_color: '#f4f6f8',
           background_color: '#f4f6f8',
@@ -53,6 +53,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,mjs}'],
+          globIgnores: ['assets/aistudio/**'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         },
         devOptions: {
