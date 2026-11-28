@@ -22,7 +22,7 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'MyPET (Super) v1.50 – My Personal Expense Tracker',
+          name: 'MyPET (Super) v1.51 – My Personal Expense Tracker',
           short_name: 'MyPET Super',
           description: 'My Personal Expense Tracker',
           theme_color: '#f4f6f8',

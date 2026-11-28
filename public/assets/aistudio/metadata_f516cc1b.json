@@ -1,0 +1,6 @@
+{
+  "name": "MyPET(Super)v1.2",
+  "description": "My Personal Expense Tracker",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

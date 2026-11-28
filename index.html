@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MyPET (Super) v1.50 – My Personal Expense Tracker</title>
+<title>MyPET (Super) v1.51 – My Personal Expense Tracker</title>
 <meta name="description" content="My Personal Expense Tracker">
-<meta property="og:title" content="MyPET (Super) v1.50 – My Personal Expense Tracker">
+<meta property="og:title" content="MyPET (Super) v1.51 – My Personal Expense Tracker">
 <meta property="og:description" content="My Personal Expense Tracker">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -235,6 +235,7 @@ button.btn-sec-red:hover{background:#b91c1c;border-color:#b91c1c}
 @keyframes mypetSpin{to{transform:rotate(360deg)}}
 .appinfo-ver{font-size:15.5px;font-weight:700;color:var(--accent)}
 .appinfo-by{font-size:12.5px;font-weight:600;color:var(--muted);margin:2px 0 10px;padding-left:44px}
+.brand-by{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px;padding-left:24px}
 .appinfo-meta{font-size:13px;color:var(--muted);line-height:1.55}
 @media(max-width:860px){
  .sec-grid2,.sec-grid3{grid-template-columns:1fr}
@@ -270,7 +271,7 @@ button.btn-sec-red:hover{background:#b91c1c;border-color:#b91c1c}
 <script>
 "use strict";
 /* ================= SECTION 1: CONFIG & TRANSLATIONS ================= */
-const APP_NAME="MyPET (Super)",APP_AUTHOR="by AiStudio",APP_SHORT="v1.50",APP_VER="MyPET(Super)v1.50",APP_DISPLAY=APP_NAME+" "+APP_SHORT;
+const APP_NAME="MyPET (Super)",APP_AUTHOR="by AiStudio.PML",APP_SHORT="v1.51",APP_VER="MyPET(Super)v1.51",APP_DISPLAY=APP_NAME+" "+APP_SHORT;
 const DEFAULT_CATS={income:["Salary","Business Income","Other Income"],
  expense:["Food","Housing","Transport","Shopping","Healthcare","Insurance","Education","Entertainment","Telephone","Internet","Other Expenses"]};
 const METHODS=["Cash","Card","Bank Transfer","Direct Debit","Other"];
@@ -295,7 +296,7 @@ const EN={
  categories:"Manage Categories",newCat:"New category",add_:"Add",rename:"Rename",invalidAmt:"Enter a valid amount greater than 0 (max 2 decimals).",
  invalidDate:"Enter a valid date.",needDesc:"Description is required.",needCat:"Select a category.",
  info:"Application Information",currency:"Currency: Euro (€)",dateFmt:"Date format: DD-MM-YYYY",storageNote:"Data is stored encrypted in this browser's IndexedDB. Clearing browser data will erase it, so create backups regularly.",
- checkUpdate:"Check for Update",checkingUpdate:"Checking…",upToDate:"You are on the latest version.",updateFound:"Update ready!",reloadNow:"Reload to Update",updateOffline:"Connect to the internet to check for updates.",
+ checkUpdate:"Check for Update",checkingUpdate:"Checking…",upToDate:"You are on the latest version.",updateFound:"Update found! Auto-updating…",reloadNow:"Reload to Update",updateOffline:"Connect to the internet to check for updates.",
  methodsL:"Payment Method",noteSet:"Settings saved.",catInUse:"Category is in use and cannot be deleted.",catExists:"This category already exists.",catName:"Category name",
  monthlyReport:"Monthly Report",yearlyReport:"Yearly Report",year:"Year",month:"Month",exportCsv:"Export CSV",print:"Print",
  incVsExp:"Income vs Expenses",monthlyIncome:"Monthly Income",monthlyExpenses:"Monthly Expenses",monthlyNet:"Monthly Net Balance",monthlyFinal:"Monthly Final Balance",
@@ -432,7 +433,7 @@ function csvCell(v){ // quotes fields; neutralises spreadsheet formula injection
 // SEC-START
 const KDF_ITER=600000; // PBKDF2-HMAC-SHA256 iterations (OWASP guidance for SHA-256)
 const MIN_PW=8;
-const BACKUP_APPS=["MyPET(Super)v1.50","MyPET(Super)v1.5","MyPET(Super)v1.4","MyPET(Super)v1.3","MyPET(Super)v1.2","MyPET(Super)v1.1","MyPET"]; // accepted on restore; new backups are written as MyPET(Super)v1.50
+const BACKUP_APPS=["MyPET(Super)v1.51","MyPET(Super)v1.50","MyPET(Super)v1.5","MyPET(Super)v1.4","MyPET(Super)v1.3","MyPET(Super)v1.2","MyPET(Super)v1.1","MyPET"]; // accepted on restore; new backups are written as MyPET(Super)v1.51
 function b64(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
 function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 function rnd(n){return crypto.getRandomValues(new Uint8Array(n))}
@@ -943,7 +944,7 @@ function txRow(x,actions){
 
 /* ================= SECTION 6: VIEWS ================= */
 function renderNav(){
-  $("nav").innerHTML=`<div class="brand">${esc(APP_NAME)} <small style="font-size:11px;font-weight:600;opacity:.75">${esc(APP_SHORT)}</small></div>`+NAV.map(([k,ic])=>`<button data-v="${k}" class="${S.view===k?"on":""}"><span class="ic">${ic}</span><span>${esc(t(k))}</span></button>`).join("");
+  $("nav").innerHTML=`<div class="brand">${esc(APP_NAME)} <small style="font-size:11px;font-weight:600;opacity:.75">${esc(APP_SHORT)}</small><div class="brand-by">${esc(APP_AUTHOR)}</div></div>`+NAV.map(([k,ic])=>`<button data-v="${k}" class="${S.view===k?"on":""}"><span class="ic">${ic}</span><span>${esc(t(k))}</span></button>`).join("");
   $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.v));
   $("title").textContent=S.view==="security"?t("securityTitle"):t(S.view==="home"?"dashboard":S.view);
   $("sub").textContent=S.view==="home"?t("homeSub"):S.view==="security"?t("secSub"):"";
@@ -1426,16 +1427,16 @@ async function checkForAppUpdate(msgEl,btn){
   const lbl=btn.querySelector("span");if(lbl)lbl.textContent=t("checkingUpdate");
   flash(msgEl,"");
   try{
-    let hasUpdate=false,remoteVer="";
+    let hasUpdate=false,remoteVer="",reg=null;
     if("serviceWorker" in navigator){
-      const reg=await navigator.serviceWorker.getRegistration();
+      reg=await navigator.serviceWorker.getRegistration();
       if(reg){
         await reg.update().catch(()=>{});
         if(reg.installing){
           await new Promise(res=>{
             const sw=reg.installing;
             const done=()=>res();
-            const timer=setTimeout(done,2500);
+            const timer=setTimeout(done,3500);
             sw.addEventListener("statechange",()=>{
               if(sw.state==="installed"||sw.state==="activated"||sw.state==="redundant"){clearTimeout(timer);done();}
             });
@@ -1454,15 +1455,17 @@ async function checkForAppUpdate(msgEl,btn){
       }
     }catch(_){}
     if(hasUpdate||pwaUpdateWaiting){
-      msgEl.innerHTML=`<div class="msg ok" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>${esc(t("updateFound"))}${remoteVer?" ("+esc(remoteVer)+")":""}</span><button type="button" class="btn pri sm" id="updReloadBtn">${esc(t("reloadNow"))}</button></div>`;
-      const rb=msgEl.querySelector("#updReloadBtn");
-      if(rb)rb.onclick=async()=>{
-        if("serviceWorker" in navigator){
-          const reg=await navigator.serviceWorker.getRegistration();
-          if(reg&&reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+      flash(msgEl,t("updateFound")+(remoteVer?" ("+remoteVer+")":""),true);
+      try{
+        if(reg&&reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+        if("caches" in window){
+          const ks=await caches.keys();
+          await Promise.all(ks.map(k=>caches.delete(k)));
         }
-        location.reload();
-      };
+        if(reg)await reg.update().catch(()=>{});
+      }catch(_){}
+      setTimeout(()=>location.reload(),900);
+      return;
     }else{
       flash(msgEl,t("upToDate")+" ("+APP_DISPLAY+")",true);
     }
@@ -1733,7 +1736,7 @@ async function showLock(mode,note){
   S.hasPin=!!pinAuth;
   let usePin=!setup&&S.hasPin;
   const draw=(curNote)=>{
-    el.innerHTML=`<div class="panel lockbox"><div class="brand">${esc(APP_NAME)} <small style="font-size:11px;font-weight:600;opacity:.75">${esc(APP_SHORT)}</small></div>
+    el.innerHTML=`<div class="panel lockbox"><div class="brand">${esc(APP_NAME)} <small style="font-size:11px;font-weight:600;opacity:.75">${esc(APP_SHORT)}</small><div class="brand-by">${esc(APP_AUTHOR)}</div></div>
      <h2>${esc(t(setup?"setupTitle":"loginTitle"))}</h2>
      ${setup?`<p class="muted" style="font-size:13px">${esc(t("setupInfo"))}</p><div class="msg err" style="font-size:13px">${esc(t("pwWarn"))}</div>`:""}
      ${!setup&&S.hasPin?`<div class="rec-seg" style="margin:10px 0 12px"><button type="button" id="tabPin" class="${usePin?"on i":""}">${esc(t("quickPinTab"))}</button><button type="button" id="tabMp" class="${usePin?"":"on i"}">${esc(t("masterPwTab"))}</button></div>`:""}
